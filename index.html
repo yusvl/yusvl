@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101012"><title>YUSVL.exe</title><link rel="stylesheet" href="style.css"><script src="data.js" defer></script><script src="app.js" defer></script></head>
+<body>
+<header class="top">
+  <a href="#home" class="brand" id="siteName">YUSVL.exe</a>
+  <nav class="main-nav" aria-label="사이트 메뉴">
+    <a href="#home" data-page="home">HOME</a>
+    <a href="#personas" data-page="personas">PERSONAS</a>
+    <a href="#prompts" data-page="prompts">PROMPTS</a>
+  </nav>
+  <div class="social" id="social"></div>
+  <a href="editor.html" class="admin-access" aria-label="관리자 접근" target="_blank" rel="noopener">접근 불가</a>
+</header>
+<main>
+  <section id="home" class="page intro-page" aria-label="첫 화면">
+    <div class="stage intro-stage">
+      <button type="button" id="character" class="character" aria-label="캐릭터 클릭, 다른 장면" title="클릭하면 다른 장면">
+        <div class="portrait-frame"><img id="portrait" alt="캐릭터"><span id="noPortrait" hidden>NO IMAGE</span></div>
+        <div id="glitchLayer" class="glitch-layer" aria-hidden="true"><div class="glitch-slice a"></div><div class="glitch-slice b"></div><div class="glitch-lines"></div></div>
+        <div class="stage-vignette"></div><div class="scan"></div>
+        <span class="frame-top">+</span><span class="frame-bottom">+</span>
+      </button>
+      <button id="dialogue" class="dialogue" type="button" aria-label="다른 대사"><div class="dialogue-head"><strong id="charName"></strong><span>CLICK TO CONTINUE</span></div><div id="speech" aria-live="polite"></div><span class="continue">▼</span></button>
+    </div>
+  </section>
+  <section id="personas" class="page collection-page" hidden>
+    <div class="collection-heading"><h1>Personas<span>.</span></h1><p>캐릭터 이미지와 외형 프롬프트</p></div>
+    <div id="personaList" class="gallery-grid" aria-label="페르소나 목록"></div>
+  </section>
+  <section id="prompts" class="page collection-page" hidden>
+    <div class="collection-heading"><h1>Prompts<span>.</span></h1><p>공유 프롬프트 아카이브</p></div>
+    <div id="sharedPanel" class="archive panel"><input id="search" type="search" placeholder="프롬프트 검색" aria-label="프롬프트 검색"><div class="filters" id="filters"></div><div id="promptList" class="gallery-grid"></div></div>
+  </section>
+  <section id="detail" class="page collection-page detail-page" hidden>
+    <a id="detailBack" href="#personas" class="back-link">‹ 목록으로</a>
+    <div class="detail-layout">
+      <div class="detail-image" id="detailImage"></div>
+      <div class="detail-panel archive panel">
+        <div class="panel-heading"><h2 id="detailTitle"></h2><span id="detailTag" class="tag"></span></div>
+        <p id="detailDescription"></p>
+        <details id="detailPrompt" class="prompt-reveal">
+          <summary>프롬프트 <span>+</span></summary>
+          <pre id="detailText"></pre>
+          <button type="button" class="copy" id="detailCopy">COPY PROMPT <span>↗</span></button>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="music" aria-label="음악 플레이어"><div class="track"><div class="disc" aria-hidden="true">◉</div><button id="trackMenu" type="button" aria-expanded="false" aria-controls="playlist"><span class="eyebrow">NOW PLAYING</span><strong id="trackTitle"></strong><small id="artist"></small></button></div><div class="transport"><button id="prev" aria-label="이전 곡" title="이전 곡">|‹</button><button id="play" class="play" aria-label="재생" title="재생">▶</button><button id="next" aria-label="다음 곡" title="다음 곡">›|</button></div><div class="progress"><span id="elapsed">0:00</span><input type="range" id="seek" min="0" max="100" value="0" step=".1" aria-label="재생 위치"><span id="duration">0:00</span></div><div class="volume"><span>VOL</span><input type="range" id="volume" min="0" max="1" step=".01" aria-label="음량"></div><button id="playlistToggle" aria-label="재생목록" aria-expanded="false" aria-controls="playlist">☰</button><div class="playlist" id="playlist" hidden><div class="playlist-heading">PLAYLIST <button id="closePlaylist" aria-label="닫기">×</button></div><div id="trackList"></div><p id="musicStatus" role="status"></p></div><audio id="audio" preload="metadata"></audio></footer>
+<div class="toast" id="toast" role="status" hidden></div>
+</body></html>
